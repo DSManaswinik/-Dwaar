@@ -1,0 +1,17 @@
+{
+  "name": "manasgate",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MyGate-class society gate management: guard console, resident approvals, admin oversight.",
+  "module": "src/server.ts",
+  "type": "module",
+  "scripts": {
+    "start": "bun run src/server.ts",
+    "dev": "bun --watch src/server.ts",
+    "smoke": "bun run scripts/smoke.ts",
+    "reset": "rm -f data/manasgate.db data/manasgate.db-wal data/manasgate.db-shm"
+  },
+  "engines": {
+    "bun": ">=1.2"
+  }
+}
