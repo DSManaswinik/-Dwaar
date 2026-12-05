@@ -209,6 +209,43 @@ staff and guests 8 h.
 
 ---
 
+## Deploy on Render
+
+This is one Bun process with one SQLite file, so it deploys as a **Docker web
+service with a persistent disk**. Both files are already in the repo: `Dockerfile`
+and `render.yaml`.
+
+1. Push the repo to GitHub (done: `DSManaswinik/-Dwaar`).
+2. In Render: **New → Blueprint**, pick the repo, and Render reads `render.yaml`.
+3. That creates one service, generates `MANASGATE_SECRET` once, and mounts a 1 GB
+   disk at `/app/data`. The first boot seeds Palm Meadows, so the demo logins above
+   work on the deployed URL.
+
+The health check is `/healthz` (the blueprint sets it).
+
+Why Docker rather than a Node runtime: the app needs `Bun.serve`, `bun:sqlite` and
+`Bun.password`, and Render has no Bun runtime. The image is `oven/bun:1.4.2` with no
+install and no build step.
+
+Things that bite on Render:
+
+- **Bind to `0.0.0.0`.** The server defaults to `127.0.0.1`, which Render's proxy
+  cannot reach. `render.yaml` sets `HOST=0.0.0.0`; `PORT` is Render's to choose,
+  and the server reads it.
+- **One instance only.** SQLite is one file on one disk, so do not scale the
+  service past a single instance.
+- **The disk is what makes the data survive a deploy.** On the free plan there is
+  no disk, so every deploy starts from an empty, freshly seeded database.
+- **Set `MANASGATE_SECRET`.** Without it the signing key is generated on first
+  boot and written to the disk. That is fine until the disk is replaced, at which
+  point every QR pass issued before stops verifying. The blueprint generates one
+  and keeps it.
+- **Sign-in cookies are `Secure` behind Render's TLS** because the server reads
+  `x-forwarded-proto`; a plain `http://` browser request is not given the cookie.
+  Render serves HTTPS on `*.onrender.com`.
+- **Free instances spin down** when idle; the first request afterwards takes a few
+  seconds while Bun starts and SQLite reopens.
+
 ## Try the interesting paths
 
 1. **Guard**, log a visitor for `A-101` with phone `9810011122`. A learned rule

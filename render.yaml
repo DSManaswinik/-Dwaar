@@ -1,0 +1,27 @@
+# Render Blueprint: one Docker web service and one 1 GB disk.
+# New → Blueprint → pick DSManaswinik/-Dwaar; Render reads this file.
+services:
+  - type: web
+    name: dwaar
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    # A disk needs a paid instance type. On `free` there is no disk and every
+    # deploy starts from an empty, freshly seeded database.
+    plan: starter
+    region: singapore
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: MANASGATE_DB
+        value: /app/data/manasgate.db
+      # Generated once by Render and kept, so QR passes keep verifying across
+      # deploys. The server falls back to data/secret.key when this is unset.
+      - key: MANASGATE_SECRET
+        generateValue: true
+    disk:
+      name: dwaar-data
+      mountPath: /app/data
+      sizeGB: 1

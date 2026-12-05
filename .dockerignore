@@ -1,0 +1,13 @@
+# The local database contains real phone numbers and the signing key signs gate
+# passes. Neither is ever baked into an image; the container seeds a fresh one.
+data
+
+.git
+.gitignore
+.freebuff
+node_modules
+docs
+scripts
+*.log
+README.md
+render.yaml
