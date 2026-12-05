@@ -1,4 +1,4 @@
-# ManasGate
+# Dwaar
 
 A society gate console in the spirit of MyGate — built around the three people who
 actually touch a gate: **the guard**, **the resident**, and **the committee admin**.
@@ -9,39 +9,6 @@ The admin sees what's stuck, what's unusual, and who let it through.
 There is no framework, no ORM, no auth SaaS, and no build step. The HTTP router,
 sessions, websocket fan-out and gzip are written directly on `Bun.serve`, and the
 data lives in SQLite through the built-in `bun:sqlite` driver.
-
----
-
-## What to call it
-
-`ManasGate` works, and it's yours — your name plus the thing it guards. If you want
-a product name to put on a store listing, my pick is:
-
-### **Dwaar** — द्वार, "doorway / gate"
-
-Why that one:
-
-- **It says the category without saying "gate".** Dwaar is the word your users
-  already use. No translation, no explainer needed on the sign-in screen.
-- **It's short and unambiguous.** Two syllables, six letters, easy to say on the
-  phone to a guard who is standing in the sun.
-- **No collision with MyGate / NoBroker / ADDA.** Those names are either English
-  compounds or corporate; this one isn't in that set.
-- **It stays out of the "security product" cliché.** In a market full of
-  "GateKeep"-style names, a plain word for the doorway reads as infrastructure,
-  not as a joke.
-
-Alternatives I considered and would not pick: `Pravesh` (correct, but longer and
-harder for gate staff to spell over the phone), `Chowk` (means junction, not gate),
-`GateKeep` (reads as a pun), `SocietyOne` (generic).
-
-**Suggestion:** keep `manasgate` as the repo, package and database name — the
-codename is already in the schema, the seed data and the docs. Use **Dwaar** as the
-product name, and rename the user-facing strings (title, manifest, login screen)
-when you're ready to publish. This README uses ManasGate because that's what the
-code says today.
-
----
 
 ## Why this exists
 
